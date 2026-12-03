@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordforge — build words from parts</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🔥 WORDFORGE</div>
+    <div class="stats">
+      <span class="stat">SCORE <b id="score">0</b></span>
+      <span class="stat">ROUND <b id="round">– / 8</b></span>
+      <span class="stat">STREAK <b id="streak">0</b></span>
+      <span class="stat">TIME <b id="clock">0:00</b></span>
+    </div>
+  </header>
+
+  <!-- Start screen: title + how to play -->
+  <section id="screen-start" class="screen">
+    <h1>🔥 WORDFORGE</h1>
+    <p class="tagline">Forge real words from word-parts.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Read the <b>clue</b> — it defines one real English word.</li>
+        <li>Click word-parts in the <b>tray</b> to forge the word, in order. Click a placed part to take it back.</li>
+        <li>Press <b>FORGE IT</b> (or Enter). A right word scores; a wrong one tells you <b>how many parts sit in the right place</b>.</li>
+        <li>8 rounds. Longer words and hot streaks score more. Two decoy parts are mixed into every tray.</li>
+      </ol>
+      <p class="twist"><b>The twist:</b> you never see the word — only its meaning and its pieces. A word is a machine built from parts: <span class="demo">UN + BREAK + ABLE = UNBREAKABLE</span></p>
+      <p class="controls">Controls: mouse / touch to click parts · keys <b>1–7</b> pick a tray part · <b>Backspace</b> takes back · <b>Enter</b> forges</p>
+    </div>
+    <button id="btn-start" class="big-btn">START FORGING ▶</button>
+    <p class="fine">No setup, no network, no account. Words are forged offline in your browser.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen hidden">
+    <div class="clue-box">
+      <div class="clue-label">FORGE THE WORD THAT MEANS…</div>
+      <div id="clue" class="clue">…</div>
+      <div class="clue-meta"><span id="part-count"></span> · <span id="round-word"></span></div>
+    </div>
+
+    <div id="slots" class="slots" aria-label="your forged word"></div>
+    <div id="built" class="built" aria-live="polite"></div>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+    <div id="tray" class="tray" aria-label="word parts"></div>
+
+    <div class="actions">
+      <button id="btn-clear" class="btn">CLEAR</button>
+      <button id="btn-forge" class="btn primary">FORGE IT ⏎</button>
+      <button id="btn-next" class="btn primary hidden">NEXT WORD ▶</button>
+    </div>
+    <p class="hint">Tip: a wrong forge tells you how many parts are in the right place — keep the good ones, swap the rest.</p>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <h1>🏆 THE FORGE COOLS</h1>
+    <p class="tagline">You forged <b id="end-correct">0</b> of 8 words.</p>
+    <div class="results">
+      <div class="result-row"><span>Final score</span><b id="end-score">0</b></div>
+      <div class="result-row"><span>Words forged</span><b id="end-words">0 / 8</b></div>
+      <div class="result-row"><span>Best streak</span><b id="end-streak">0</b></div>
+      <div class="result-row"><span>Time</span><b id="end-time">0:00</b></div>
+      <div class="result-row"><span>First-try forges</span><b id="end-first">0</b></div>
+    </div>
+    <div id="end-list" class="end-list"></div>
+    <button id="btn-again" class="big-btn">FORGE AGAIN ▶</button>
+    <p class="fine">Wordforge: every word is built from parts — prefixes, roots and suffixes.</p>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
